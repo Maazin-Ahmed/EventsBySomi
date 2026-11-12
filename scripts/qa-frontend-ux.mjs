@@ -44,8 +44,9 @@ async function page() {
     throw Error('Timeout: ' + expression)
   }
   const navigate = async route => {
+    const previous = await run('window.__uxDocumentId || null')
     await command('Page.navigate', { url: base + route })
-    await until(`document.readyState === 'complete' && location.pathname === ${JSON.stringify(route)} && !!document.querySelector('.site-nav')`)
+    await until(`window.__uxDocumentId && window.__uxDocumentId !== ${JSON.stringify(previous)} && document.readyState === 'complete' && location.pathname === ${JSON.stringify(route)} && !!document.querySelector('.site-nav')`)
   }
   const close = async () => { socket.close(); await fetch(`http://127.0.0.1:${port}/json/close/${target.id}`) }
   await command('Page.enable')
@@ -53,6 +54,7 @@ async function page() {
   await command('Network.enable')
   await command('Network.setBlockedURLs', { urls: ['*://*/api/enquiries*', '*://*/functions/v1/submit-rental-request*'] })
   await command('Page.addScriptToEvaluateOnNewDocument', { source: `
+    window.__uxDocumentId = crypto.randomUUID();
     localStorage.setItem('somia-rental-process-seen','1');
     const originalFetch = window.fetch.bind(window);
     window.fetch = (input, options) => {
@@ -166,6 +168,16 @@ try {
   assert.ok(durations.every(duration => duration <= 0.001), 'Reduced motion must disable the sliding transition')
   results.reducedMotion = 'PASS'
 
+  await viewport(1440)
+  await navigate('/collections/seating')
+  await scroll(0)
+  await command('Input.dispatchMouseEvent', { type:'mouseWheel', x:700, y:500, deltaX:0, deltaY:700 })
+  await until(`scrollY > 100 && ${hidden}`)
+  const wheelPosition = await run('scrollY')
+  await command('Input.dispatchMouseEvent', { type:'mouseWheel', x:700, y:500, deltaX:0, deltaY:-700 })
+  await until(`scrollY < ${wheelPosition} && !${hidden}`)
+  results.desktopWheelWithLenis = 'PASS'
+
   for (const width of [390, 820, 1440]) {
     await viewport(width)
     await run(`localStorage.removeItem('${key}')`)
@@ -176,13 +188,16 @@ try {
       const ids = await run(`[...document.querySelectorAll('[data-product-id]')].map(card=>card.dataset.productId)`)
       for (const [index, id] of ids.entries()) {
         assert.equal(await run(label(id)), 'Add to Cart')
-        await run(`${button(id)}.click()`)
+        await run(`${card(id)}.scrollIntoView({block:'center',behavior:'instant'})`)
+        await wait(50)
+        await pointerClick(`[data-product-id="${id}"] button`)
         await until(`${label(id)} === 'View Cart'`)
         if (index === 0 && ids.length > 1) assert.equal(await run(label(ids[1])), 'Add to Cart', 'Products must have independent button states')
       }
       assert.ok(await run(`${cart}.every(item=>item.quantity===1)`))
+      const previous = await run('window.__uxDocumentId')
       await command('Page.reload')
-      await until(`document.querySelectorAll('[data-product-id]').length === ${ids.length}`)
+      await until(`window.__uxDocumentId !== ${JSON.stringify(previous)} && document.readyState === 'complete' && document.querySelectorAll('[data-product-id]').length === ${ids.length}`)
       assert.ok(await run(`[...document.querySelectorAll('[data-product-id] button')].every(button=>button.textContent==='View Cart')`), 'Labels must survive refresh')
       const before = await run(`localStorage.getItem('${key}')`)
       await run(`${button(ids[0])}.click()`)
@@ -202,7 +217,10 @@ try {
       await until(`${card(ids[0])} && ${label(ids[0])} === 'Add to Cart'`)
       await run(`${button(ids[0])}.click()`)
       await until(`${label(ids[0])} === 'View Cart'`)
-      if (group.slug === 'seating') await shot(`catalogue-buttons-${width}.webp`)
+      if (group.slug === 'seating') {
+        await run(`${card(ids[0])}.scrollIntoView({block:'center',behavior:'instant'})`)
+        await shot(`catalogue-buttons-${width}.webp`)
+      }
       assert.ok(await run('document.documentElement.scrollWidth <= innerWidth'))
       results.carts.push({ width, category: group.slug, products: ids.length, addRefreshViewRemoveZero: 'PASS' })
       console.log(`${width}px ${group.slug}: ${ids.length} independent Add/View buttons; refresh, View quantity, remove/zero PASS`)
@@ -235,7 +253,7 @@ try {
   await navigate('/contact')
   await run(`document.querySelector('.enquiry-form button').click()`)
   await until(`!!document.querySelector('.form-status--invalid')`)
-  await run(`(()=>{const values={fullName:'UX Browser QA',email:'ux-qa@example.test',phone:'9545550100',eventType:'Wedding (Shaadi)',eventDate:'2027-12-01',guests:'50',city:'Wellington',state:'Florida',zip:'33414'};for(const[name,value]of Object.entries(values)){const input=document.querySelector('[name="'+name+'"]');const proto=input.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(input,value);input.dispatchEvent(new Event(input.tagName==='SELECT'?'change':'input',{bubbles:true}))}})()`)
+  await run(`(()=>{const future=new Date();future.setFullYear(future.getFullYear()+1);const values={fullName:'UX Browser QA',email:'ux-qa@example.test',phone:'9545550100',eventType:'Wedding (Shaadi)',eventDate:future.toISOString().slice(0,10),guests:'50',city:'Wellington',state:'FL',zip:'33414'};for(const[name,value]of Object.entries(values)){const input=document.querySelector('[name="'+name+'"]');const proto=input.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(input,value);input.dispatchEvent(new Event(input.tagName==='SELECT'?'change':'input',{bubbles:true}))}})()`)
   await run(`document.querySelector('.services-field input').click()`)
   await run(`document.querySelector('.enquiry-form button').click()`)
   await until(`!!document.querySelector('.form-status--success')`)

@@ -54,10 +54,10 @@ export default function Navigation() {
   // Escape hero clipping/stacking contexts while keeping every page's shared header.
   return createPortal(<header ref={headerRef} className={`site-nav${scrolled ? ' site-nav--scrolled' : ''}${hidden && !open ? ' site-nav--hidden' : ''}`} onFocusCapture={() => setHidden(false)}>
     <a className="brand-mark" href="/" aria-label="Events by Somia, home"><span className="brand-mark__ornament" aria-hidden="true">✳</span><span>EVENTS <i>BY</i> SOMIA</span></a>
-    <nav id="primary-navigation" className={open ? 'nav-links nav-links--open' : 'nav-links'} aria-label="Main navigation" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
+    <nav id="primary-navigation" className={open ? 'nav-links nav-links--open' : 'nav-links'} aria-label="Main navigation" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== toggleRef.current) setOpen(false) }}>
       {links.map(([label, href], index) => <a key={href} href={href} ref={index === 0 ? firstLinkRef : undefined} onClick={() => setOpen(false)}>{label}</a>)}
       <a className="nav-cart-cta" href="/cart" onClick={() => setOpen(false)}>Cart ({count})</a>
     </nav>
-    <button ref={toggleRef} className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}><span/><span/></button>
+    <button type="button" ref={toggleRef} className="menu-toggle" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(value => !value)}><span/><span/></button>
   </header>, document.body)
 }
