@@ -1,7 +1,7 @@
 import { celebrations, imageUrl, rentalGroups } from './content.js'
 import { faqGroups } from './pageContent.js'
 
-const siteUrl = 'https://events-by-somi.vercel.app'
+const defaultSiteUrl = 'https://events-by-somi.vercel.app'
 const fallbackImage = imageUrl('photo-1519741497674-611481863552', 1600)
 
 function ensureMeta(selector, attributes) {
@@ -87,6 +87,13 @@ function getPage(path) {
       image: imageUrl('photo-1600210492486-724fe5c67fb0', 1600),
       crumbs: ['Privacy Policy'],
     },
+    '/rental-agreement': {
+      title: 'Customer Event Services & Rental Agreement (Draft) | Events by Somia',
+      description: 'Review the draft event rental policies, booking process and customer responsibilities before requesting a personalised quotation from Events by Somia.',
+      image: fallbackImage,
+      crumbs: ['Rental Agreement'],
+      siteUrl: 'https://eventsbysomia.com',
+    },
     '/terms': {
       title: 'Terms & Conditions | Events by Somia',
       description: 'Website terms for using Events by Somia celebration inspiration, rental catalogue, and enquiry form.',
@@ -97,7 +104,7 @@ function getPage(path) {
   return pages[path] || pages['/']
 }
 
-function breadcrumbs(path, crumbs) {
+function breadcrumbs(path, crumbs, siteUrl) {
   const items = [{ name: 'Home', item: `${siteUrl}/` }]
   let current = ''
   crumbs.forEach((name, index) => {
@@ -119,6 +126,7 @@ function breadcrumbs(path, crumbs) {
 export function applyPageSeo(path) {
   const normalizedPath = path.replace(/\/$/, '') || '/'
   const page = getPage(normalizedPath)
+  const siteUrl = page.siteUrl || defaultSiteUrl
   const canonical = `${siteUrl}${normalizedPath === '/' ? '/' : normalizedPath}`
   document.title = page.title
   ensureMeta('meta[name="description"]', { name: 'description', content: page.description })
@@ -153,7 +161,7 @@ export function applyPageSeo(path) {
     },
   }
   const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Events by Somia', url: `${siteUrl}/` }
-  const schemas = [localBusiness, website, breadcrumbs(normalizedPath, page.crumbs)]
+  const schemas = [localBusiness, website, breadcrumbs(normalizedPath, page.crumbs, siteUrl)]
   if (normalizedPath === '/faq') schemas.push({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
