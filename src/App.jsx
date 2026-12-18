@@ -18,6 +18,7 @@ import { CartProvider, useCart } from './rental/Cart.jsx'
 import { CartPage, QuotePage, ConfirmationPage, RentalProcess } from './rental/Pages.jsx'
 import { CatalogueProvider } from './rental/Catalogue.jsx'
 
+const RentalAgreement = lazy(() => import('./components/RentalAgreement.jsx'))
 const InfoPage = lazy(() => import('./components/InfoPages.jsx'))
 gsap.registerPlugin(ScrollTrigger)
 
@@ -69,6 +70,7 @@ function AppContent() {
   if (path === '/about') return <Suspense fallback={<div className="page-loading" role="status">Loading page…</div>}><InfoPage type="about"/></Suspense>
   if (path === '/faq') return <Suspense fallback={<div className="page-loading" role="status">Loading page…</div>}><InfoPage type="faq"/></Suspense>
   if (path === '/privacy-policy') return <Suspense fallback={<div className="page-loading" role="status">Loading page…</div>}><InfoPage type="privacy"/></Suspense>
+  if (path === '/rental-agreement') return <Suspense fallback={<div className="page-loading" role="status">Loading page…</div>}><RentalAgreement/></Suspense>
   if (path === '/terms') return <Suspense fallback={<div className="page-loading" role="status">Loading page…</div>}><InfoPage type="terms"/></Suspense>
   if (path === '/contact') return <><section className="contact-intro"><Navigation/><p className="eyebrow"><span/>EVENTS BY SOMIA</p><h1>Let’s begin<br/><em>with your story.</em></h1><p>Tell us a little about the celebration you have in mind.</p></section><Enquiry/><SiteFooter/></>
   return <><Hero/><main><Introduction/><Celebrations/><MandapShowcase/><RentalCollections/><DecorativeDetails/><Process/><Gallery/><Enquiry/></main><SiteFooter/></>

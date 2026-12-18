@@ -566,3 +566,20 @@ img { display: block; max-width: 100%; }
 @media(max-width:400px) { .process-backdrop { padding:12px; }.process-modal { max-height:calc(100dvh - 24px); padding:28px 22px; }.process-modal h2 { font-size:38px; } }
 
 @media (max-width: 899px) { .rental-page { padding-top:83px; } }
+
+/* Rental agreement and optional quote acknowledgement */
+.footer-bottom > div { flex-wrap: wrap; }
+.inner-hero:has(+ .agreement) h1 { font-size: clamp(38px, 7vw, 86px); line-height: 1; }
+.agreement { max-width: 1000px; scroll-margin-top: 85px; }
+.agreement p, .agreement details { color: var(--walnut); font-size: 16px; line-height: 1.75; }
+.agreement details { margin: 24px 0; }
+.agreement summary { cursor: pointer; color: var(--burgundy); font-weight: 600; }
+.agreement h2 { scroll-margin-top: 110px; line-height: 1.18; }
+.agreement a:not(.button), .quote-acknowledgement a { color: var(--burgundy); text-decoration: underline; text-underline-offset: 3px; }
+.quote-acknowledgement { display: flex; gap: 10px; margin: 18px 0; color: var(--walnut); font-size: 14px; line-height: 1.6; }
+.quote-acknowledgement #draft-read { flex: none; width: 18px; height: 18px; margin: 2px 0; accent-color: var(--burgundy); }
+.quote-layout .quote-acknowledgement label { display: inline; font: inherit; cursor: pointer; }
+.quote-acknowledgement p { margin: 4px 0 0; font-size: 13px; }
+.agreement ul { padding-left: 1.4em; line-height: 1.75; }
+.agreement .button { max-width: 100%; white-space: normal; text-align: center; line-height: 1.5; padding: 14px 20px; height: auto; }
+.agreement #download-note { font-size: 14px; }
