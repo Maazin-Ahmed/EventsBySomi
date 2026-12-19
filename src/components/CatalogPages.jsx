@@ -91,7 +91,7 @@ export function ListingPage({ type }) {
 
 export function SimplePage({ type }) {
   const about = type === 'about'
-  const title = about ? 'About Events by Somia' : 'Gallery'
-  const copy = about ? 'Royal Indian heritage meets modern American luxury. Events by Somia brings thoughtful rental and decor selections to South Asian celebrations and cultural gatherings across the community.' : 'A visual collection of celebration settings, floral details, and the traditions that inspire us.'
+  const title = about ? 'About EVENTS BY SOMIA' : 'Gallery'
+  const copy = about ? 'Royal Indian heritage meets modern American luxury. EVENTS BY SOMIA brings thoughtful rental and decor selections to South Asian celebrations and cultural gatherings across the community.' : 'A visual collection of celebration settings, floral details, and the traditions that inspire us.'
   return <><PageHero image={null} eyebrow={about ? 'OUR STORY' : 'COLLECTED MOMENTS'} title={title} intro={copy}/>{about ? <main className="simple-content"><p className="eyebrow eyebrow-dark">OUR APPROACH</p><h2>Rooted in tradition.<br/><em>Personal by nature.</em></h2><p>We work with families and hosts to bring traditions, loved ones, and a personal vision together through thoughtful decor and rental selections. Our work makes space for many South Asian communities and ways of celebrating.</p><a className="button button-wine" href="/contact#enquiry">Begin an enquiry <span>↗</span></a><address><a href="tel:+19544960556">+1 954-496-0556</a><br/><a href="mailto:contact@eventsbysomia.com">contact@eventsbysomia.com</a><br/><a href="https://maps.google.com/?q=9266+Delemar+Ct,+Wellington,+FL+33414" target="_blank" rel="noreferrer">9266 Delemar Ct, Wellington, FL 33414, United States</a></address></main> : <main className="simple-gallery"><a className="button button-wine" href="/gallery">Explore the visual catalogue <span>↗</span></a></main>}<SiteFooter/></>
 }

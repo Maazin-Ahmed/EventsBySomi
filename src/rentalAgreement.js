@@ -1,9 +1,9 @@
-// Source: public/events-by-somi-rental-agreement-draft.pdf. Unfilled terms are described in prose.
+// Source: public/events-by-somia-rental-agreement-draft-v2.pdf. Unfilled terms are described in prose.
 export const sections = [
   {
     "title": "Parties and Agreement",
     "blocks": [
-      "This Event Services & Rental Agreement (\"Agreement\") is entered into between EVENTS BY SOMI (\"Company\") and the customer identified below (\"Client\"). The Company provides event decoration, styling, and rental services for celebrations including weddings, Mehendi, Haldi, Sangeet, birthdays, baby showers, cultural ceremonies, religious gatherings, and private events. This Agreement becomes effective when accepted by both parties."
+      "This Event Services & Rental Agreement (\"Agreement\") is entered into between EVENTS BY SOMIA (\"Company\") and the customer identified below (\"Client\"). The Company provides event decoration, styling, and rental services for celebrations including weddings, Mehendi, Haldi, Sangeet, birthdays, baby showers, cultural ceremonies, religious gatherings, and private events. This Agreement becomes effective when accepted by both parties."
     ]
   },
   {
@@ -154,7 +154,7 @@ export const sections = [
     "title": "Acceptance and Signatures",
     "blocks": [
       "By signing, both parties acknowledge that they have reviewed and accepted this Agreement and the corresponding quotation, including all applicable payment and cancellation terms.",
-      "The individual agreement requires the Client’s signature and date, and the name, signature and signing date of the EVENTS BY SOMI authorised representative."
+      "The individual agreement requires the Client’s signature and date, and the name, signature and signing date of the EVENTS BY SOMIA authorised representative."
     ]
   }
 ]

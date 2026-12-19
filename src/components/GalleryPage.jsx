@@ -95,7 +95,7 @@ export default function GalleryPage() {
           <p className="eyebrow eyebrow-dark">A VISUAL REFERENCE</p>
           <h2 id="gallery-intro-title">Ideas for the moments<br/><em>you’ll make your own.</em></h2>
         </div>
-        <p>These photographs are editorial inspiration, not a portfolio of events hosted by Events by Somia. Explore settings and details that may help you describe the celebration you have in mind.</p>
+        <p>These photographs are editorial inspiration, not a portfolio of events hosted by EVENTS BY SOMIA. Explore settings and details that may help you describe the celebration you have in mind.</p>
       </section>
 
       <nav className="gallery-filters" aria-label="Filter gallery inspiration by category">

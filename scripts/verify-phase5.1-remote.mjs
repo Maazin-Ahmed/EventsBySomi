@@ -114,7 +114,7 @@ const expectedContentKeys = [
 ]
 assert(content.length === expectedContentKeys.length && expectedContentKeys.every(key => content.some(row => row.section_key === key)), 'Published site content keys differ from the expected seed.')
 const expectedSettings = new Map([
-  ['business_name', 'Events by Somia'],
+  ['business_name', 'EVENTS BY SOMIA'],
   ['contact_email', 'contact@eventsbysomia.com'],
   ['contact_phone', { display: '+1 954-496-0556', e164: '+19544960556' }],
   ['business_address', { street: '9266 Delemar Ct', city: 'Wellington', state: 'FL', postal_code: '33414', country: 'United States', formatted: '9266 Delemar Ct, Wellington, FL 33414, United States' }],

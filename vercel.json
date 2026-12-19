@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    { "source": "/events-by-somi-rental-agreement-draft.pdf", "destination": "/events-by-somia-rental-agreement-draft-v2.pdf" },
     {
       "source": "/(.*)",
       "destination": "/index.html"

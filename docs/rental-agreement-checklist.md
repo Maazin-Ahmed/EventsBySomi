@@ -1,10 +1,10 @@
 # Customer rental agreement completion checklist
 
-The four-page EVENTS BY SOMI draft is for review only. The website update date is separate from the agreement’s effective date. The public PDF is the original, including unfilled fields. The HTML describes those fields without assigning values.
+The four-page EVENTS BY SOMIA draft v2 is for review only. The website update date is separate from the agreement’s effective date. The public PDF retains all 18 sections and unfilled fields. Only the display name changed. The HTML describes those fields without assigning values.
 
 ## Before issuing a final agreement
 
-- [ ] Confirm the registered US legal name and the relationship between EVENTS BY SOMI in the PDF and Events by Somia in the website settings.
+- [ ] Confirm the registered US legal name and its relationship to the EVENTS BY SOMIA brand.
 - [ ] Confirm the registered address. The website lists 9266 Delemar Ct, Wellington, FL 33414, United States as a business contact address.
 - [ ] Confirm the agreement contact and designated cancellation email. The website lists contact@eventsbysomia.com for general enquiries.
 - [ ] Set the effective date.
@@ -22,4 +22,4 @@ The four-page EVENTS BY SOMI draft is for review only. The website update date i
 
 ## Verification
 
-The public contact details above come from the site footer and the Supabase site settings seed. Live settings were unreachable during testing. The existing site uses the legacy Vercel hostname for other sitemap entries and canonical URLs. The agreement uses the supplied production domain.
+[Draft v2](../public/events-by-somia-rental-agreement-draft-v2.pdf) has SHA-256 `7a49224c2fac43e528f5d04e4fbd1bd9028c9d575fe453e82c6888009b8de140`. All seven brand corrections were checked against text extracted from the original in Git. The original file’s embedded content credentials do not apply to this edited version. The old download path is retained as a Vercel rewrite.

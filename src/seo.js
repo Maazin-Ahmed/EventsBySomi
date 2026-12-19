@@ -1,7 +1,7 @@
 import { celebrations, imageUrl, rentalGroups } from './content.js'
 import { faqGroups } from './pageContent.js'
 
-const defaultSiteUrl = 'https://events-by-somi.vercel.app'
+const defaultSiteUrl = 'https://www.eventsbysomia.com'
 const fallbackImage = imageUrl('photo-1519741497674-611481863552', 1600)
 
 function ensureMeta(selector, attributes) {
@@ -27,76 +27,75 @@ function getPage(path) {
   const celebration = celebrations.find(item => path === `/celebrations/${item.slug}`)
   const collection = rentalGroups.find(item => path === `/collections/${item.slug}`)
   if (celebration) return {
-    title: `${celebration.name} Decor & Rentals | Events by Somia — Wellington, FL`,
+    title: `${celebration.name} Decor & Rentals | EVENTS BY SOMIA — Wellington, FL`,
     description: celebration.intro,
     image: imageUrl(celebration.pageImage || celebration.image, 1600),
     crumbs: ['Celebrations', celebration.name],
   }
   if (collection) return {
-    title: `${collection.title} Rentals | Events by Somia — Wellington, FL`,
+    title: `${collection.title} Rentals | EVENTS BY SOMIA — Wellington, FL`,
     description: collection.description,
     image: collection.pageImage || collection.image ? imageUrl(collection.pageImage || collection.image, 1600) : fallbackImage,
     crumbs: ['Rental Collections', collection.title],
   }
   const pages = {
     '/': {
-      title: 'Events by Somia | South Asian Celebrations & Event Rentals',
-      description: 'Thoughtful decor, mandaps, and event rentals for South Asian celebrations and cultural gatherings. Events by Somia is based in Wellington, Florida.',
+      title: 'EVENTS BY SOMIA | South Asian Celebrations & Event Rentals',
+      description: 'Thoughtful decor, mandaps, and event rentals for South Asian celebrations and cultural gatherings. EVENTS BY SOMIA is based in Wellington, Florida.',
       image: fallbackImage,
       crumbs: [],
     },
     '/celebrations': {
-      title: 'South Asian Celebrations & Event Styling | Events by Somia',
-      description: 'Explore wedding, Mehendi, Haldi, Sangeet, family, and cultural celebration styling inspiration with Events by Somia.',
+      title: 'South Asian Celebrations & Event Styling | EVENTS BY SOMIA',
+      description: 'Explore wedding, Mehendi, Haldi, Sangeet, family, and cultural celebration styling inspiration with EVENTS BY SOMIA.',
       image: imageUrl(celebrations[0].image, 1600),
       crumbs: ['Celebrations'],
     },
     '/collections': {
-      title: 'Event Rental Collections in Wellington, FL | Events by Somia',
+      title: 'Event Rental Collections in Wellington, FL | EVENTS BY SOMIA',
       description: 'Explore seating, tables, linens, mandap and stage, decor, and serveware rentals for cultural celebrations.',
       image: imageUrl(rentalGroups[3].image, 1600),
       crumbs: ['Rental Collections'],
     },
     '/gallery': {
-      title: 'South Asian Celebration Inspiration Gallery | Events by Somia',
+      title: 'South Asian Celebration Inspiration Gallery | EVENTS BY SOMIA',
       description: 'Editorial inspiration for South Asian celebrations, ceremony settings, event decor, and rental collections. Images are not a portfolio of client events.',
       image: imageUrl('photo-1745573673583-a51f665ae48e', 1600),
       crumbs: ['Gallery'],
     },
     '/about': {
-      title: 'About Events by Somia | Wellington, Florida',
-      description: 'Discover the Events by Somia approach to South Asian celebrations, thoughtful details, and contemporary event styling.',
+      title: 'About EVENTS BY SOMIA | Wellington, Florida',
+      description: 'Discover the EVENTS BY SOMIA approach to South Asian celebrations, thoughtful details, and contemporary event styling.',
       image: imageUrl('photo-1744804298789-437504006ff8', 1600),
       crumbs: ['About'],
     },
     '/faq': {
-      title: 'Event Rental & Celebration FAQs | Events by Somia',
-      description: 'Answers about South Asian celebrations, rental collections, event enquiries, availability, and contacting Events by Somia.',
+      title: 'Event Rental & Celebration FAQs | EVENTS BY SOMIA',
+      description: 'Answers about South Asian celebrations, rental collections, event enquiries, availability, and contacting EVENTS BY SOMIA.',
       image: imageUrl('photo-1464366400600-7168b8af9bc3', 1600),
       crumbs: ['FAQ'],
     },
     '/contact': {
-      title: 'Request an Event Decor & Rental Quote | Events by Somia',
+      title: 'Request an Event Decor & Rental Quote | EVENTS BY SOMIA',
       description: 'Enquire about event decor and rental collections for your South Asian celebration in Wellington, Florida.',
       image: fallbackImage,
       crumbs: ['Contact'],
     },
     '/privacy-policy': {
-      title: 'Privacy Policy | Events by Somia',
-      description: 'Learn what information Events by Somia collects through its enquiry form and how enquiry details are handled.',
+      title: 'Privacy Policy | EVENTS BY SOMIA',
+      description: 'Learn what information EVENTS BY SOMIA collects through its enquiry form and how enquiry details are handled.',
       image: imageUrl('photo-1600210492486-724fe5c67fb0', 1600),
       crumbs: ['Privacy Policy'],
     },
     '/rental-agreement': {
-      title: 'Customer Event Services & Rental Agreement (Draft) | Events by Somia',
-      description: 'Review the draft event rental policies, booking process and customer responsibilities before requesting a personalised quotation from Events by Somia.',
+      title: 'Customer Event Services & Rental Agreement (Draft) | EVENTS BY SOMIA',
+      description: 'Review the draft event rental policies, booking process and customer responsibilities before requesting a personalised quotation from EVENTS BY SOMIA.',
       image: fallbackImage,
       crumbs: ['Rental Agreement'],
-      siteUrl: 'https://eventsbysomia.com',
     },
     '/terms': {
-      title: 'Terms & Conditions | Events by Somia',
-      description: 'Website terms for using Events by Somia celebration inspiration, rental catalogue, and enquiry form.',
+      title: 'Terms & Conditions | EVENTS BY SOMIA',
+      description: 'Website terms for using EVENTS BY SOMIA celebration inspiration, rental catalogue, and enquiry form.',
       image: imageUrl('photo-1519225421980-715cb0215aed', 1600),
       crumbs: ['Terms & Conditions'],
     },
@@ -126,7 +125,7 @@ function breadcrumbs(path, crumbs, siteUrl) {
 export function applyPageSeo(path) {
   const normalizedPath = path.replace(/\/$/, '') || '/'
   const page = getPage(normalizedPath)
-  const siteUrl = page.siteUrl || defaultSiteUrl
+  const siteUrl = defaultSiteUrl
   const canonical = `${siteUrl}${normalizedPath === '/' ? '/' : normalizedPath}`
   document.title = page.title
   ensureMeta('meta[name="description"]', { name: 'description', content: page.description })
@@ -136,7 +135,7 @@ export function applyPageSeo(path) {
   ensureMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' })
   ensureMeta('meta[property="og:url"]', { property: 'og:url', content: canonical })
   ensureMeta('meta[property="og:image"]', { property: 'og:image', content: page.image })
-  ensureMeta('meta[property="og:image:alt"]', { property: 'og:image:alt', content: `Events by Somia — ${page.title}` })
+  ensureMeta('meta[property="og:image:alt"]', { property: 'og:image:alt', content: page.title })
   ensureMeta('meta[name="twitter:card"]', { name: 'twitter:card', content: 'summary_large_image' })
   ensureMeta('meta[name="twitter:title"]', { name: 'twitter:title', content: page.title })
   ensureMeta('meta[name="twitter:description"]', { name: 'twitter:description', content: page.description })
@@ -146,7 +145,7 @@ export function applyPageSeo(path) {
   const localBusiness = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: 'Events by Somia',
+    name: 'EVENTS BY SOMIA',
     url: siteUrl,
     image: page.image,
     telephone: '+1-954-496-0556',
@@ -160,7 +159,7 @@ export function applyPageSeo(path) {
       addressCountry: 'US',
     },
   }
-  const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Events by Somia', url: `${siteUrl}/` }
+  const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'EVENTS BY SOMIA', url: `${siteUrl}/` }
   const schemas = [localBusiness, website, breadcrumbs(normalizedPath, page.crumbs, siteUrl)]
   if (normalizedPath === '/faq') schemas.push({
     '@context': 'https://schema.org',

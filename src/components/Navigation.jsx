@@ -53,7 +53,7 @@ export default function Navigation() {
   }, [open])
   // Escape hero clipping/stacking contexts while keeping every page's shared header.
   return createPortal(<header ref={headerRef} className={`site-nav${scrolled ? ' site-nav--scrolled' : ''}${hidden && !open ? ' site-nav--hidden' : ''}`} onFocusCapture={() => setHidden(false)}>
-    <a className="brand-mark" href="/" aria-label="Events by Somia, home"><span className="brand-mark__ornament" aria-hidden="true">✳</span><span>EVENTS <i>BY</i> SOMIA</span></a>
+    <a className="brand-mark" href="/" aria-label="EVENTS BY SOMIA, home"><span className="brand-mark__ornament" aria-hidden="true">✳</span><span>EVENTS <i>BY</i> SOMIA</span></a>
     <nav id="primary-navigation" className={open ? 'nav-links nav-links--open' : 'nav-links'} aria-label="Main navigation" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== toggleRef.current) setOpen(false) }}>
       {links.map(([label, href], index) => <a key={href} href={href} ref={index === 0 ? firstLinkRef : undefined} onClick={() => setOpen(false)}>{label}</a>)}
       <a className="nav-cart-cta" href="/cart" onClick={() => setOpen(false)}>Cart ({count})</a>

@@ -40,7 +40,7 @@ function legalContactLinks(text) {
 
 export function AboutPage() {
   return <>
-    <PageHero image={imageAssignments.aboutPage} eyebrow="OUR PHILOSOPHY" title="About us" intro="Royal Indian heritage meets modern American luxury. Events by Somia brings thoughtful decor and rental selections to South Asian celebrations and cultural gatherings." crumb="About us" quoteHref="/contact#enquiry" action="Our approach"/>
+    <PageHero image={imageAssignments.aboutPage} eyebrow="OUR PHILOSOPHY" title="About us" intro="Royal Indian heritage meets modern American luxury. EVENTS BY SOMIA brings thoughtful decor and rental selections to South Asian celebrations and cultural gatherings." crumb="About us" quoteHref="/contact#enquiry" action="Our approach"/>
     <main className="info-page about-page" id="catalogue">
       <ContentSection eyebrow="ROOTED IN TRADITION. PERSONAL BY NATURE." title="A setting should feel like it belongs to you." className="about-philosophy">
         <div className="info-copy-columns">
@@ -65,7 +65,7 @@ export function AboutPage() {
 
 export function FaqPage() {
   return <>
-    <PageHero image={null} eyebrow="A FEW HELPFUL DETAILS" title="Frequently asked questions" intro="Learn what to expect when exploring celebrations, rental collections, and an enquiry with Events by Somia." crumb="Frequently asked questions" quoteHref="/contact#enquiry" action="Browse collections"/>
+    <PageHero image={null} eyebrow="A FEW HELPFUL DETAILS" title="Frequently asked questions" intro="Learn what to expect when exploring celebrations, rental collections, and an enquiry with EVENTS BY SOMIA." crumb="Frequently asked questions" quoteHref="/contact#enquiry" action="Browse collections"/>
     <main className="info-page faq-page" id="catalogue">
       <div className="faq-intro"><p>Every celebration has its own requirements. These answers explain how to begin; the team can discuss availability and event-specific arrangements with you directly.</p><a href="/contact#enquiry">Ask us about your event <span aria-hidden="true">↗</span></a></div>
       {faqGroups.map((group, groupIndex) => <section className="faq-group" key={group.title} aria-labelledby={`faq-${group.title.toLowerCase().replace(/\s+/g, '-')}`}>
@@ -101,7 +101,7 @@ function LegalPage({ type }) {
   return <>
     <PageHero image={null} eyebrow="WEBSITE INFORMATION" title={title} intro={intro} crumb={title} quoteHref="/contact#enquiry" action="Contact us"/>
     <main className="info-page legal-page" id="catalogue">
-      <p className="legal-updated">Website information for Events by Somia</p>
+      <p className="legal-updated">Website information for EVENTS BY SOMIA</p>
       {sections.map((section, index) => <section className="legal-section" key={section.title} aria-labelledby={`legal-section-${index}`}>
         <h2 id={`legal-section-${index}`}>{section.title}</h2>
         {section.paragraphs.map(paragraph => <p key={paragraph}>{legalContactLinks(paragraph)}</p>)}

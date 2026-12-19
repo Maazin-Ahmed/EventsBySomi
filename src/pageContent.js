@@ -3,7 +3,7 @@ export const faqGroups = [
     title: 'General',
     questions: [
       ['What types of celebrations do you cater to?', 'The website explores weddings, Mehendi, Haldi, Sangeet, baby showers, birthdays, anniversaries, Pooja, Griha Pravesh, and cultural gatherings. Share the celebration you are planning so the team can discuss the relevant decor and rental options.'],
-      ['Do you work with different South Asian cultural traditions?', 'Events by Somia welcomes enquiries connected to South Asian celebrations and traditions across the community. Tell us which customs and details are important to your gathering so the conversation can begin with care.'],
+      ['Do you work with different South Asian cultural traditions?', 'EVENTS BY SOMIA welcomes enquiries connected to South Asian celebrations and traditions across the community. Tell us which customs and details are important to your gathering so the conversation can begin with care.'],
       ['Can I enquire about an individual rental collection?', 'Yes. You can explore Seating, Tables, Linens, Mandap & Stage, Decor, and Serveware, then request a quote for a particular collection or listed item.'],
     ],
   },
@@ -35,7 +35,7 @@ export const faqGroups = [
   {
     title: 'Contact',
     questions: [
-      ['How can I contact Events by Somia?', 'Call +1 954-496-0556, email contact@eventsbysomia.com, or use WhatsApp at +1 954-496-0556.'],
+      ['How can I contact EVENTS BY SOMIA?', 'Call +1 954-496-0556, email contact@eventsbysomia.com, or use WhatsApp at +1 954-496-0556.'],
       ['Where is the business located?', 'The business address provided is 9266 Delemar Ct, Wellington, FL 33414, United States. Contact the team to discuss arrangements for your event.'],
     ],
   },
@@ -83,14 +83,14 @@ export const termsSections = [
   {
     title: 'Website use and information',
     paragraphs: [
-      'You may use this website to learn about Events by Somia, browse celebration inspiration and rental catalogue descriptions, and submit an enquiry. Please use the enquiry form and contact links accurately and lawfully.',
+      'You may use this website to learn about EVENTS BY SOMIA, browse celebration inspiration and rental catalogue descriptions, and submit an enquiry. Please use the enquiry form and contact links accurately and lawfully.',
       'The website is provided for general information. Descriptions and catalogue listings are intended to help you explore possibilities. They may not show every detail of an item or reflect its current condition or availability. Contact the business to discuss the details relevant to your event.',
     ],
   },
   {
     title: 'Images and inspiration',
     paragraphs: [
-      'Photographs identified as editorial inspiration are for visual reference and are not representations of events hosted by Events by Somia or of specific rental inventory. Colours, scale, materials, and arrangements may appear differently in person. Ask the business about a particular item or design before relying on an image as a description of what can be provided.',
+      'Photographs identified as editorial inspiration are for visual reference and are not representations of events hosted by EVENTS BY SOMIA or of specific rental inventory. Colours, scale, materials, and arrangements may appear differently in person. Ask the business about a particular item or design before relying on an image as a description of what can be provided.',
     ],
   },
   {
@@ -104,7 +104,7 @@ export const termsSections = [
     title: 'Communication and external services',
     paragraphs: [
       'Contact details submitted through the form are used to respond to the enquiry. Calls, email, WhatsApp, Google Maps, and other external services are subject to the terms and privacy practices of their respective providers.',
-      'Links to external websites are provided for convenience. Events by Somia does not control their content or availability and does not endorse or assume responsibility for third-party websites.',
+      'Links to external websites are provided for convenience. EVENTS BY SOMIA does not control their content or availability and does not endorse or assume responsibility for third-party websites.',
     ],
   },
   {
@@ -116,7 +116,7 @@ export const termsSections = [
   {
     title: 'Availability and liability',
     paragraphs: [
-      'The website and its information are provided for general use and may be changed or unavailable from time to time. To the extent permitted by applicable law, Events by Somia makes no guarantee that the site will be uninterrupted or that every description will be complete or current. Nothing in these terms excludes a right or liability that cannot lawfully be excluded.',
+      'The website and its information are provided for general use and may be changed or unavailable from time to time. To the extent permitted by applicable law, EVENTS BY SOMIA makes no guarantee that the site will be uninterrupted or that every description will be complete or current. Nothing in these terms excludes a right or liability that cannot lawfully be excluded.',
       'These website terms do not replace or create a rental agreement. Any limitation of liability and other legal provisions should be reviewed by a qualified attorney before publication and interpreted under applicable law.',
     ],
   },

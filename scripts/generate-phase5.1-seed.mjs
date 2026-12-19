@@ -113,7 +113,7 @@ addSection('homepage.hero', 'Where tradition becomes your story.', {
 addSection('homepage.introduction', 'Old-world soul. Personal by nature.', {
   eyebrow: 'A HERITAGE OF CELEBRATION',
   headline: { before: 'Old-world soul.', emphasized: 'Personal by nature.' },
-  body: 'At Events by Somia, South Asian celebrations are honored with thoughtful design and a personal touch. From the first gathering to the final detail, we help bring your traditions, loved ones, and vision together in a setting that feels unmistakably yours.',
+  body: 'At EVENTS BY SOMIA, South Asian celebrations are honored with thoughtful design and a personal touch. From the first gathering to the final detail, we help bring your traditions, loved ones, and vision together in a setting that feels unmistakably yours.',
   link_label: 'Our way of bringing it together',
   link_href: '#approach',
 })
@@ -173,7 +173,7 @@ addSection('homepage.enquiry', 'Tell us what you’re dreaming.', {
   body: 'Share a few details and our team can learn what matters most to you and your celebration.',
   quick_question_label: 'Have a quick question?',
 })
-addSection('homepage.footer', 'Events by Somia', {
+addSection('homepage.footer', 'EVENTS BY SOMIA', {
   brand_name: 'EVENTS BY SOMIA',
   body: 'Thoughtful decor and rental pieces for South Asian celebrations and cultural gatherings.',
   cta_label: 'Request a Quote',
@@ -183,7 +183,7 @@ addSection('homepage.footer', 'Events by Somia', {
 
 addSection('about.hero', 'About us', {
   eyebrow: 'OUR PHILOSOPHY',
-  body: 'Royal Indian heritage meets modern American luxury. Events by Somia brings thoughtful decor and rental selections to South Asian celebrations and cultural gatherings.',
+  body: 'Royal Indian heritage meets modern American luxury. EVENTS BY SOMIA brings thoughtful decor and rental selections to South Asian celebrations and cultural gatherings.',
   image: assignedImage('aboutPage'),
   cta_label: 'Our approach',
 })
@@ -236,7 +236,7 @@ addSection('gallery.page', 'Gallery', {
   body: 'A considered collection of ceremony settings, color, flowers, and thoughtful details to help shape your own celebration.',
   editorial_eyebrow: 'A VISUAL REFERENCE',
   editorial_title: { before: 'Ideas for the moments', emphasized: 'you’ll make your own.' },
-  editorial_body: 'These photographs are editorial inspiration, not a portfolio of events hosted by Events by Somia. Explore settings and details that may help you describe the celebration you have in mind.',
+  editorial_body: 'These photographs are editorial inspiration, not a portfolio of events hosted by EVENTS BY SOMIA. Explore settings and details that may help you describe the celebration you have in mind.',
   filters: galleryCategories,
 })
 addSection('gallery.category_tags', 'Gallery image filter tags', Object.fromEntries(galleryImages.map(item => [galleryIds.get(item.id), item.categories])))
@@ -263,7 +263,7 @@ for (const item of celebrations) {
 }
 
 const settings = [
-  ['business_name', 'Events by Somia'],
+  ['business_name', 'EVENTS BY SOMIA'],
   ['contact_email', 'contact@eventsbysomia.com'],
   ['contact_phone', { display: '+1 954-496-0556', e164: '+19544960556' }],
   ['business_address', { street: '9266 Delemar Ct', city: 'Wellington', state: 'FL', postal_code: '33414', country: 'United States', formatted: '9266 Delemar Ct, Wellington, FL 33414, United States' }],

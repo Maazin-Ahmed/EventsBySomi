@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://events-by-somi.vercel.app/sitemap.xml
+Sitemap: https://www.eventsbysomia.com/sitemap.xml
